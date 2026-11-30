@@ -12,8 +12,9 @@ export const metadata: Metadata = { title: "Все направления" };
 
 const mainDirections = [
   "Великобритания", "Кипр",
-  "Ирландия", "США",
-  "Канада", "Австралия",
+  "Ирландия", "Черногория",
+  "США", "Канада",
+  "Австралия",
   "Новая Зеландия",
 ];
 
@@ -28,7 +29,7 @@ const asiaDirections = [
 const africaDirections = ["ЮАР", "Кения", "Танзания"];
 const destinations = regions.flatMap((region) => region.countries);
 const schengenDirections = regions.find((region) => region.slug === "europe")!.countries.filter(
-  (destination) => destination.slug !== "cyprus",
+  (destination) => Boolean(destination.slug) && destination.slug !== "cyprus",
 );
 
 function getDestination(name: string): Destination {
