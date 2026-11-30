@@ -17,6 +17,7 @@ const assets = [
   { file: "destinations/new-zealand.jpg", photo: "photo-1591640040362-f55d95a6b2bc", width: 1400, quality: 80 },
   { file: "destinations/japan.jpg", photo: "photo-1758940887296-f564f07e295d", width: 1400, quality: 80 },
   { file: "destinations/india.jpg", photo: "photo-1565505204576-1cc4b41662eb", width: 1400, quality: 80 },
+  { file: "destinations/cyprus.jpg", photo: "photo-1622632982284-a93be11f25da", width: 1400, quality: 80 },
 ];
 
 async function fetchPhoto(asset) {

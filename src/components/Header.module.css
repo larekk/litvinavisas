@@ -7,7 +7,7 @@
 .navLink:hover,.active { color:#b79b34; }
 .chevron { color:#b89d31; font-size:17px; line-height:0; margin-bottom:5px; }
 .dropdownAnchor { position:relative; }
-.dropdown { position:absolute; top:calc(100% + 5px); left:-18px; width:min(560px,88vw); background:white; padding:27px; border:1px solid #e9e4d9; box-shadow:0 20px 50px rgba(18,27,40,.12); border-radius:8px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.dropdown { position:absolute; top:calc(100% + 5px); left:-18px; width:min(300px,88vw); background:white; padding:27px; border:1px solid #e9e4d9; box-shadow:0 20px 50px rgba(18,27,40,.12); border-radius:8px; display:grid; grid-template-columns:1fr; gap:24px; }
 .dropdown > div { display:flex; flex-direction:column; gap:7px; }
 .dropdown a { color:#172234; font-size:13px; line-height:1.4; padding:5px 0; }
 .dropdown a:hover { color:#b79b34; }

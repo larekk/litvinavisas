@@ -4,14 +4,14 @@ import { CtaBand, Eyebrow, Steps } from "@/components/SectionParts";
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const featured = [
-  { name: "Европа", href: "/visas/europe", mark: "01", accent: "peach", photo: "europe.jpg" },
+  { name: "Шенген", href: "/visas#europe", mark: "01", accent: "peach", photo: "europe.jpg" },
   { name: "США", href: "/visas/usa", mark: "02", accent: "sand", photo: "usa.jpg" },
   { name: "Великобритания", href: "/visas/uk", mark: "03", accent: "sage", photo: "uk.jpg" },
   { name: "Канада", href: "/visas/canada", mark: "04", accent: "peach", photo: "canada.jpg" },
   { name: "Австралия", href: "/visas/australia", mark: "05", accent: "sage", photo: "australia.jpg" },
   { name: "Новая Зеландия", href: "/visas/new-zealand", mark: "06", accent: "sand", photo: "new-zealand.jpg" },
   { name: "Япония", href: "/visas/japan", mark: "07", accent: "peach", photo: "japan.jpg" },
-  { name: "Индия", href: "/visas/asia#india", mark: "08", accent: "sage", photo: "india.jpg" },
+  { name: "Кипр", href: "/visas/cyprus", mark: "08", accent: "sage", photo: "cyprus.jpg" },
 ];
 
 export default function HomePage() {
