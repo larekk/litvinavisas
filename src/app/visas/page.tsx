@@ -4,6 +4,7 @@ import { regions } from "@/lib/data";
 import type { Destination } from "@/lib/data";
 import { lowestRub, formatRub } from "@/lib/visaPrices";
 import styles from "./DirectionsDirectory.module.css";
+import ContactForm from "@/components/ContactForm";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -128,11 +129,9 @@ export default function VisasPage() {
               </div>
             </section>
 
-            <aside className={styles.contactCallout}>
-              <h3>Не нашли свою страну?</h3>
-              <p>Напишите нам — возможно, мы сможем помочь.</p>
-              <Link className="button button-dark" href="/contacts#contact-form">Оставить заявку ↗</Link>
-            </aside>
+            <section className={styles.formSection} aria-label="Форма обратной связи">
+              <ContactForm compact />
+            </section>
           </div>
         </div>
       </section>
