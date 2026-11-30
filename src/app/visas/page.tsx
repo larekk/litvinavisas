@@ -1,12 +1,78 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { regions } from "@/lib/data";
+import type { Destination } from "@/lib/data";
 import { lowestRub, formatRub } from "@/lib/visaPrices";
-import { CtaBand } from "@/components/SectionParts";
+import styles from "./DirectionsDirectory.module.css";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = { title: "Все направления" };
+
+const mainDirections = [
+  "Великобритания", "Кипр",
+  "Ирландия", "США",
+  "Канада", "Австралия",
+  "Новая Зеландия",
+];
+
+const asiaDirections = [
+  "Япония", "Китай",
+  "Таиланд", "Тайвань",
+  "Сингапур", "Южная Корея",
+  "Индия", "Филиппины",
+  "Вьетнам",
+];
+
+const africaDirections = ["ЮАР", "Кения", "Танзания"];
+const destinations = regions.flatMap((region) => region.countries);
+const schengenDirections = regions.find((region) => region.slug === "europe")!.countries.filter(
+  (destination) => destination.slug !== "cyprus",
+);
+
+function getDestination(name: string): Destination {
+  const destination = destinations.find((item) => item.name === name);
+  if (!destination) throw new Error(`Direction not found: ${name}`);
+  return destination;
+}
+
+function DirectionLink({ name }: { name: string }) {
+  const destination = getDestination(name);
+  const price = lowestRub(destination.slug ?? destination.id);
+  const hasPage = Boolean(destination.slug);
+
+  return (
+    <Link
+      id={destination.id}
+      href={hasPage ? `/visas/${destination.slug}` : "/contacts#contact-form"}
+      className={styles.directionLink}
+      aria-label={`${destination.name} — ${hasPage ? "открыть направление" : "оставить заявку"}`}
+    >
+      <span className={styles.directionInfo}>
+        <strong>{destination.name}</strong>
+        <span className={styles.directionDetail}>{price != null ? `от ${formatRub(price)}` : "Оставить заявку"}</span>
+      </span>
+      <span className={styles.arrow} aria-hidden="true">↗</span>
+    </Link>
+  );
+}
+
+function SchengenCard({ title }: { title: string }) {
+  return (
+    <details className={styles.schengenCard}>
+      <summary>
+        <strong>{title}</strong>
+        <span className={styles.schengenAction}>Все страны <span aria-hidden="true">↗</span></span>
+      </summary>
+      <div className={styles.schengenList}>
+        {schengenDirections.map((destination) => (
+          <Link href={`/visas/${destination.slug}`} key={destination.id}>{destination.name}<span aria-hidden="true">↗</span></Link>
+        ))}
+        <p>Возможность подачи зависит от гражданства, страны проживания и условий конкретного консульства.</p>
+      </div>
+    </details>
+  );
+}
 
 export default function VisasPage() {
   return (
@@ -29,38 +95,47 @@ export default function VisasPage() {
         </div>
       </section>
 
-      <div className="visas-index-regions">
-        {regions.map((region, i) => (
-          <section className="section visas-index-region" id={region.slug} key={region.slug} aria-labelledby={`region-heading-${region.slug}`}>
-            <div className="container">
-              <div className="visas-index-region__heading">
-                <span className="visas-index-region__number">{String(i + 1).padStart(2, "0")} /</span>
-                <h2 id={`region-heading-${region.slug}`}>{region.title}</h2>
-              </div>
-              <div className="country-grid visas-index-region__countries">
-                {region.countries.map((destination) => {
-                  const hasPage = Boolean(destination.slug);
-                  const minPrice = lowestRub(destination.slug ?? destination.id);
-                  return (
-                    <Link
-                      id={destination.id}
-                      className="country-row visas-index-country"
-                      key={destination.id}
-                      href={hasPage ? `/visas/${destination.slug}` : "/contacts#contact-form"}
-                      aria-label={`${destination.name} — ${hasPage ? "открыть страницу направления" : "оставить заявку"}`}
-                    >
-                      <span>{destination.name}</span>
-                      <span>{minPrice != null && <span className="visas-index-country__price">от {formatRub(minPrice)} · </span>}{hasPage ? "Подробнее ↗" : "Оставить заявку ↗"}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        ))}
-      </div>
+      <section className={styles.catalog} aria-labelledby="directions-heading">
+        <div className="container">
+          <div className={styles.paper}>
+            <h2 className={styles.catalogTitle} id="directions-heading">Все направления</h2>
 
-      <CtaBand title="Нет вашей страны в списке?" description="Мы работаем не только с перечисленными направлениями. Расскажите о своей поездке." />
+            <div className={styles.schengenGrid} id="europe">
+              <SchengenCard title="Шенген в Беларуси" />
+              <SchengenCard title="Шенген в России" />
+            </div>
+
+            <div className={styles.regionAnchors} aria-hidden="true">
+              <span id="uk-ireland" />
+              <span id="americas" />
+              <span id="oceania" />
+            </div>
+            <div className={styles.directionGrid}>
+              {mainDirections.map((name) => <DirectionLink key={name} name={name} />)}
+            </div>
+
+            <section id="asia" className={styles.group} aria-labelledby="asian-countries">
+              <h3 id="asian-countries">Страны Азии</h3>
+              <div className={styles.directionGrid}>
+                {asiaDirections.map((name) => <DirectionLink key={name} name={name} />)}
+              </div>
+            </section>
+
+            <section id="africa" className={styles.group} aria-labelledby="african-countries">
+              <h3 id="african-countries">Страны Африки</h3>
+              <div className={styles.directionGrid}>
+                {africaDirections.map((name) => <DirectionLink key={name} name={name} />)}
+              </div>
+            </section>
+
+            <aside className={styles.contactCallout}>
+              <h3>Не нашли свою страну?</h3>
+              <p>Напишите нам — возможно, мы сможем помочь.</p>
+              <Link className="button button-dark" href="/contacts#contact-form">Оставить заявку ↗</Link>
+            </aside>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

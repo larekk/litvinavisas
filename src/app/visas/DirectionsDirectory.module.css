@@ -1,0 +1,151 @@
+.catalog {
+  background: var(--soft);
+  padding: clamp(24px, 4vw, 56px) 0 clamp(58px, 8vw, 108px);
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(20px, 3.5vw, 46px);
+}
+.catalogTitle {
+  margin: 0 0 26px;
+  font-size: clamp(22px, 2.45vw, 34px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.schengenGrid,
+.directionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(16px, 3vw, 44px);
+}
+.schengenGrid {
+  gap: clamp(12px, 1.8vw, 23px);
+  align-items: start;
+  margin-bottom: 20px;
+  scroll-margin-top: 85px;
+}
+.schengenCard {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+.schengenCard summary {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  cursor: pointer;
+  list-style: none;
+  padding: clamp(18px, 2vw, 25px);
+  min-height: 112px;
+  box-sizing: border-box;
+}
+.schengenCard summary::-webkit-details-marker { display:none; }
+.schengenCard summary::marker { content:""; }
+.schengenCard summary:focus-visible { outline: 2px solid var(--orange); outline-offset: -3px; }
+.schengenCard summary > strong {
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.schengenAction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(12px, 1.1vw, 14px);
+  color: var(--orange);
+}
+.schengenAction > span { transition: transform .18s ease; font-size: 15px; }
+.schengenCard[open] .schengenAction > span { transform: rotate(45deg); }
+.schengenList {
+  border-top: 1px solid var(--line);
+  padding: 8px clamp(18px, 2vw, 25px) 20px;
+}
+.schengenList > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.4;
+}
+.schengenList > a > span { color: var(--orange); }
+.schengenList > a:hover { color: var(--orange); }
+.schengenList p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.regionAnchors { height: 0; overflow: hidden; scroll-margin-top: 85px; }
+.regionAnchors span { scroll-margin-top: 85px; }
+.directionLink {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(15px, 1.8vw, 22px) 2px;
+  scroll-margin-top: 85px;
+}
+.directionInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+.directionInfo strong {
+  font-size: clamp(14px, 1.22vw, 17px);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.directionDetail {
+  font-size: clamp(12px, 1.07vw, 14px);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.arrow { flex: 0 0 auto; color: var(--orange); font-size: 14px; padding-top: 1px; }
+.directionLink:hover .directionInfo strong { color: var(--orange); }
+.directionLink:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.group { padding-top: clamp(36px, 4.5vw, 62px); scroll-margin-top: 85px; }
+.group > h3 {
+  font-size: clamp(21px, 2.15vw, 29px);
+  margin: 0 0 8px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.contactCallout {
+  margin-top: clamp(34px, 5vw, 63px);
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--soft);
+  border-radius: 7px;
+}
+.contactCallout h3 { font-size: clamp(18px, 1.6vw, 23px); font-weight: 600; margin: 0 0 12px; }
+.contactCallout p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 18px; }
+.contactCallout :global(.button) { font-size: 13px; }
+@media (max-width: 560px) {
+  .catalog { padding: 16px 0 65px; }
+  .paper { padding: 20px 16px; border-radius: 9px; }
+  .catalogTitle { margin-bottom: 20px; }
+  .directionGrid { column-gap: 13px; }
+  .schengenGrid { gap: 10px; }
+  .schengenCard summary { min-height: 103px; padding: 15px 12px; gap: 17px; }
+  .schengenList { padding: 8px 12px 18px; }
+  .directionLink { padding: 16px 0; gap: 4px; }
+  .directionInfo { gap: 7px; }
+}
+@media (max-width: 370px) {
+  .schengenGrid, .directionGrid { grid-template-columns: minmax(0, 1fr); }
+  .schengenGrid { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .schengenAction > span { transition: none; }
+}

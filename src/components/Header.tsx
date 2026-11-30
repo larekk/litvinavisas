@@ -62,7 +62,7 @@ export default function Header() {
     ...countries.map((country) => ({ name: country.name, href: `/visas/${country.slug}`, type: "Страна" })),
     ...regions.flatMap((region) => region.countries
       .filter((destination) => !destination.slug)
-      .map((destination) => ({ name: destination.name, href: `/visas#${destination.id}`, type: "Направление" }))),
+      .map((destination) => ({ name: destination.name, href: "/contacts#contact-form", type: "Направление" }))),
   ].filter((item) => item.name.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
