@@ -5,6 +5,7 @@ import { countries, regions } from "@/lib/data";
 import { CtaBand, Eyebrow, Steps } from "@/components/SectionParts";
 import { questionnaireSlugs } from "@/lib/countryQuestionnaires";
 import VisaPriceList from "@/components/VisaPriceList";
+import UkVisaPage from "@/components/UkVisaPage";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -39,7 +40,7 @@ export default async function DirectionPage({ params }: Props) {
   const country = countries.find((item) => item.slug === slug);
   if (!country) notFound();
   const parent = regions.find((item) => item.slug === country.region);
-  const isUK = country.slug === "uk";
+  if (country.slug === "uk") return <UkVisaPage />;
 
   if (country.region === "europe") return (
     <>
@@ -135,33 +136,9 @@ export default async function DirectionPage({ params }: Props) {
   );
 
   return <>
-    <section className="page-hero"><div className="container"><div className="breadcrumbs"><Link href="/visas">Визы</Link><span> / </span><Link href={`/visas#${country.region}`}>{parent?.title}</Link><span> / </span><span>{country.name}</span></div><Eyebrow>ВИЗОВОЕ НАПРАВЛЕНИЕ</Eyebrow><h1>{isUK ? "Великобритания" : country.title}</h1><p>{country.intro}</p><VisaPriceList slug={country.slug} />{isUK && <p className="uk-visa-consular-note">Консульский сбор включён в стоимость.</p>}<Link className="button button-dark" href="/contacts#contact-form">Оставить заявку ↗</Link></div></section>
-    <section className="section"><div className="container"><div className="section-heading"><h2>Варианты оформления</h2><p>{isUK ? "Доступны Standard Visitor и электронное разрешение ETA для тех, кому оно подходит по гражданству." : "Перечень ориентировочный. Подходящая категория зависит от гражданства, цели поездки и актуальных требований."}</p></div><div className="info-grid">{country.types.map((item, index) => <article className="info-card" key={item.title}><span className="card-index">0{index + 1}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
-    {isUK ? (
-      <section className="section" aria-labelledby="uk-visa-documents-title">
-        <div className="container two-col">
-          <div>
-            <Eyebrow>ДОКУМЕНТЫ ДЛЯ ПОДАЧИ</Eyebrow>
-            <h2 id="uk-visa-documents-title">Что нужно для получения визы?</h2>
-            <p className="uk-visa-intro">Для британской визы важно не только показать, что у вас достаточно денег на поездку, но и подтвердить, откуда вы получаете доход и что связывает вас со страной проживания.</p>
-          </div>
-          <div className="body-copy">
-            <ul className="uk-visa-document-list">
-              <li><strong>Паспорта и история поездок.</strong> Действующий и предыдущие паспорта, информация о прошлых поездках.</li>
-              <li><strong>Работа и занятость.</strong> Справка с работы, документы о бизнесе или самозанятости, подтверждение учёбы или получения пенсии.</li>
-              <li><strong>Финансы.</strong> Банковские выписки, сведения о доходах и накоплениях.</li>
-              <li><strong>Семья и имущество.</strong> Документы о браке, детях, недвижимости, ипотеке и другие подтверждения связи со страной проживания.</li>
-              <li><strong>Планы на поездку.</strong> Приглашения от родственников, друзей или компаний, документы о мероприятиях, обучении и другие подтверждения — в зависимости от цели поездки.</li>
-              <li><strong>Анкета-опросник.</strong> Данные для заполнения визового заявления.</li>
-              <li><strong>Дополнительно для детей.</strong> Свидетельство о рождении, согласие родителей при необходимости и другие документы в зависимости от того, с кем путешествует ребёнок.</li>
-            </ul>
-            <p className="fineprint">Это примерный список. Документы собираем в электронном виде. Всё, что возможно, готовим сразу на английском языке, с остальными переводами помогаем.</p>
-          </div>
-        </div>
-      </section>
-    ) : (
-          <section className="section soft-section"><div className="container two-col"><div><Eyebrow>КАК МЫ МОЖЕМ ПОМОЧЬ</Eyebrow><h2>Сопровождение<br />под вашу задачу.</h2></div><div className="body-copy"><p><strong>Полное сопровождение.</strong> Разбираем ситуацию, помогаем подготовить анкеты и комплект документов и объясняем порядок действий.</p><p><strong>Отдельные услуги.</strong> Можно обратиться за консультацией, заполнением или проверкой анкеты, подготовкой к подаче.</p><p className="fineprint">Визовые требования меняются. Перед подачей проверяйте действующие условия в официальных источниках.</p></div></div></section>
-    )}
+    <section className="page-hero"><div className="container"><div className="breadcrumbs"><Link href="/visas">Визы</Link><span> / </span><Link href={`/visas#${country.region}`}>{parent?.title}</Link><span> / </span><span>{country.name}</span></div><Eyebrow>ВИЗОВОЕ НАПРАВЛЕНИЕ</Eyebrow><h1>{country.title}</h1><p>{country.intro}</p><VisaPriceList slug={country.slug} /><Link className="button button-dark" href="/contacts#contact-form">Оставить заявку ↗</Link></div></section>
+    <section className="section"><div className="container"><div className="section-heading"><h2>Варианты оформления</h2><p>Перечень ориентировочный. Подходящая категория зависит от гражданства, цели поездки и актуальных требований.</p></div><div className="info-grid">{country.types.map((item, index) => <article className="info-card" key={item.title}><span className="card-index">0{index + 1}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
+    <section className="section soft-section"><div className="container two-col"><div><Eyebrow>КАК МЫ МОЖЕМ ПОМОЧЬ</Eyebrow><h2>Сопровождение<br />под вашу задачу.</h2></div><div className="body-copy"><p><strong>Полное сопровождение.</strong> Разбираем ситуацию, помогаем подготовить анкеты и комплект документов и объясняем порядок действий.</p><p><strong>Отдельные услуги.</strong> Можно обратиться за консультацией, заполнением или проверкой анкеты, подготовкой к подаче.</p><p className="fineprint">Визовые требования меняются. Перед подачей проверяйте действующие условия в официальных источниках.</p></div></div></section>
     {questionnaireSlugs.some((item) => item === country.slug) && (
       <section className="section soft-section" aria-label="Опросный лист">
         <div className="container two-col">
@@ -177,45 +154,7 @@ export default async function DirectionPage({ params }: Props) {
         </div>
       </section>
     )}
-    {isUK ? (
-      <>
-        <section className="section" aria-labelledby="uk-steps-title">
-          <div className="container">
-            <div className="section-heading"><h2 id="uk-steps-title">С чего начать? Какие этапы?</h2></div>
-            <div className="step-grid">
-              {[
-                "Собираем документы в электронном виде.",
-                "Мы готовим документы и подаём онлайн вместе с заявлением.",
-                "Вы посещаете визовый центр для сдачи отпечатков пальцев.",
-                "Ожидаем решение и активируем электронную визу (eVisa) после одобрения.",
-              ].map((text, index) => (
-                <article className="step" key={text}>
-                  <span className="step-num">{String(index + 1).padStart(2, "0")} /</span>
-                  <h3>Этап {index + 1}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="section soft-section" aria-labelledby="uk-notice-title">
-          <div className="container two-col">
-            <div>
-              <Eyebrow>ВАЖНО</Eyebrow>
-              <h2 id="uk-notice-title">Планируйте оформление заранее.</h2>
-              <p className="uk-visa-intro">Рекомендуем начинать подготовку за 3–4 месяца до поездки.</p>
-            </div>
-            <div className="body-copy">
-              <h3>И ещё кое-что о британской визе</h3>
-              <p>Британская виза может стать хорошим дополнением к вашей истории путешествий.</p>
-              <p>Великобритания внимательно проверяет заявления, поэтому полученная виза и поездки по ней без нарушений могут стать дополнительным плюсом при оформлении виз в другие страны.</p>
-            </div>
-          </div>
-        </section>
-      </>
-    ) : (
-      <Steps title="Как проходит работа" />
-    )}
+    <Steps title="Как проходит работа" />
     <CtaBand title={`Обсудим вашу поездку: ${country.name}`} />
   </>;
 }
