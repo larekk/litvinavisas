@@ -893,3 +893,32 @@ a.europe-questionnaire-link:hover { border-color:var(--orange); background:var(-
   .visa-price-list__row dd { text-align: left; }
   .visas-index-country > span:last-child { white-space: normal; text-align: right; }
 }
+
+
+/* United Kingdom visa details use the existing VIZERA section and step layouts. */
+.uk-visa-document-list {
+  margin: 0 0 27px;
+  padding-left: 24px;
+  list-style: disc outside;
+}
+.uk-visa-document-list li {
+  padding: 0 0 16px 7px;
+  color: var(--ink);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.65;
+}
+.uk-visa-document-list li::marker { color: var(--orange); }
+.uk-visa-intro {
+  margin-top: 24px;
+  max-width: 580px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.75;
+}
+.page-hero .uk-visa-consular-note {
+  margin-top: -15px;
+  margin-bottom: 26px;
+  max-width: 620px;
+  font-size: 15px;
+  color: var(--muted);
+}
