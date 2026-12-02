@@ -55,7 +55,7 @@ export default function UkVisaPage() {
             <Link href="/visas#uk-ireland">Великобритания и Ирландия</Link>
           </div>
           <h1 id="uk-page-title">Великобритания</h1>
-          <Link className="button button-light" href="#uk-application">Оставить заявку ↗</Link>
+          <Link className="button button-dark" href="#uk-application">Оставить заявку ↗</Link>
         </div>
       </section>
 

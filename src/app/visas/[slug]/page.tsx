@@ -6,6 +6,7 @@ import { CtaBand, Eyebrow, Steps } from "@/components/SectionParts";
 import { questionnaireSlugs } from "@/lib/countryQuestionnaires";
 import VisaPriceList from "@/components/VisaPriceList";
 import UkVisaPage from "@/components/UkVisaPage";
+import UsaVisaPage from "@/components/UsaVisaPage";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -41,6 +42,7 @@ export default async function DirectionPage({ params }: Props) {
   if (!country) notFound();
   const parent = regions.find((item) => item.slug === country.region);
   if (country.slug === "uk") return <UkVisaPage />;
+  if (country.slug === "usa") return <UsaVisaPage />;
 
   if (country.region === "europe") return (
     <>
