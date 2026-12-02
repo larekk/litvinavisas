@@ -35,7 +35,7 @@ const stages = [
   "Собираем документы в электронном виде.",
   "Мы готовим документы и подаём онлайн вместе с заявлением.",
   "Вы посещаете визовый центр для сдачи отпечатков пальцев.",
-  "Ожидаем решение и помогаем активировать электронную визу (eVisa) после одобрения.",
+  "Ожидаем решение по визе. И активируем электронную визу (eVisa) после одобрения.",
 ];
 
 export default function UkVisaPage() {
@@ -52,7 +52,7 @@ export default function UkVisaPage() {
           <div className={styles.breadcrumbs}>
             <Link href="/visas">Все направления</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/visas#uk-ireland">Великобритания и Ирландия</Link>
+            <Link href="/visas#uk-ireland">Великобритания</Link>
           </div>
           <h1 id="uk-page-title">Великобритания</h1>
           <Link className="button button-dark" href="#uk-application">Оставить заявку ↗</Link>

@@ -116,7 +116,7 @@ export default function ContactForm({ compact = false, hideIntro = false, submit
         )}
         <div className={styles.field}>
           <label htmlFor={`${formId}-message`}>Куда собираетесь / ваш вопрос <span aria-hidden="true">*</span></label>
-          <textarea id={`${formId}-message`} rows={3} required minLength={4} maxLength={2000} placeholder="Например: нужна туристическая виза в Японию" value={message} onChange={(event) => setMessage(event.target.value)} />
+          <textarea id={`${formId}-message`} rows={3} required minLength={4} maxLength={2000} placeholder="Мне нужна виза в..." value={message} onChange={(event) => setMessage(event.target.value)} />
         </div>
       </div>
       <div className={styles.honeypot} aria-hidden="true"><label htmlFor={`${formId}-website`}>Ваш сайт</label><input id={`${formId}-website`} type="text" name="website" autoComplete="off" tabIndex={-1} /></div>
