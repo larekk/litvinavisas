@@ -64,3 +64,7 @@
 :global(html[data-theme="light"]) .submit:hover:not(:disabled) { background:#e6b964; }
 :global(html[data-theme="light"]) .success { color:#155632; background:#e3f5e8; }
 :global(html[data-theme="light"]) .error { color:#812c20; background:#fce7e2; }
+
+/* Optional citizenship/residence fields on the Canada consultation form. */
+.travelDetails { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:17px; }
+@media(max-width:520px) { .travelDetails { grid-template-columns:minmax(0,1fr); } }

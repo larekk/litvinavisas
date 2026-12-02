@@ -267,3 +267,8 @@
   .heroMedia { aspect-ratio: 4/3; }
   .optionExtra { padding: 18px 16px; }
 }
+
+/* Canada uses the same VIZERA theme-aware components as the UK and USA. */
+.canadaPrice { display:grid; grid-template-columns:minmax(0, 330px); max-width:100%; }
+.canadaPrice .priceItem { min-height:125px; }
+@media (max-width:480px) { .canadaPrice { grid-template-columns: minmax(0,1fr); } }

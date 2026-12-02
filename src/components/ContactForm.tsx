@@ -13,12 +13,14 @@ const hints: Record<Method, string> = {
   Max: "Ссылка на профиль или номер телефона",
 };
 
-export default function ContactForm({ compact = false, hideIntro = false, submitLabel }: { compact?: boolean; hideIntro?: boolean; submitLabel?: string }) {
+export default function ContactForm({ compact = false, hideIntro = false, submitLabel, includeResidencyFields = false }: { compact?: boolean; hideIntro?: boolean; submitLabel?: string; includeResidencyFields?: boolean }) {
   const formId = useId();
   const [method, setMethod] = useState<Method>("Telegram");
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
+  const [citizenship, setCitizenship] = useState("");
+  const [residence, setResidence] = useState("");
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
@@ -30,7 +32,7 @@ export default function ContactForm({ compact = false, hideIntro = false, submit
     event.preventDefault();
     if (sending) return;
     const honeypot = String(new FormData(event.currentTarget).get("website") ?? "");
-    if (!consent || name.trim().length < 2 || contact.trim().length < 3 || message.trim().length < 4) {
+    if (!consent || name.trim().length < 2 || contact.trim().length < 3 || message.trim().length < 4 || (includeResidencyFields && (!citizenship.trim() || !residence.trim()))) {
       setResult({ ok: false, message: "Заполните имя, контакты, ваш вопрос и согласие на обработку данных." });
       return;
     }
@@ -40,7 +42,7 @@ export default function ContactForm({ compact = false, hideIntro = false, submit
 
     if (!formEndpoint) {
       const subject = `Заявка VIZERA — ${name.trim()}`;
-      const body = `Имя: ${name.trim()}\nСпособ связи: ${method}\nКонтакт: ${contact.trim()}\nВопрос: ${message.trim()}\n\nСогласие на обработку данных: да`;
+      const body = `Имя: ${name.trim()}\nСпособ связи: ${method}\nКонтакт: ${contact.trim()}${includeResidencyFields ? `\nГражданство: ${citizenship.trim()}\nСтрана проживания: ${residence.trim()}` : ""}\nВопрос: ${message.trim()}\n\nСогласие на обработку данных: да`;
       window.location.href = `mailto:vizera@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setResult({ ok: true, message: "Заявка подготовлена. Проверьте письмо и нажмите «Отправить» в почтовом приложении. Если оно не открылось — напишите нам в Telegram." });
       setSending(false);
@@ -58,13 +60,14 @@ export default function ContactForm({ compact = false, hideIntro = false, submit
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           name: name.trim(), preferred_contact: method, contact: contact.trim(),
+          ...(includeResidencyFields ? { citizenship: citizenship.trim(), country_of_residence: residence.trim() } : {}),
           message: message.trim(), personal_data_consent: "да",
           _subject: "Новая заявка VIZERA", _gotcha: honeypot,
         }),
       });
       if (!response.ok) throw new Error("Сервис приёма заявок временно недоступен. Напишите нам в Telegram.");
       setResult({ ok: true, message: "Спасибо! Мы получили ваш запрос и скоро свяжемся с вами." });
-      setName(""); setContact(""); setMessage(""); setConsent(false);
+      setName(""); setContact(""); setMessage(""); setCitizenship(""); setResidence(""); setConsent(false);
     } catch (error) {
       setResult({ ok: false, message: error instanceof Error ? error.message : "Не удалось отправить заявку. Напишите нам в Telegram." });
     } finally {
@@ -99,6 +102,18 @@ export default function ContactForm({ compact = false, hideIntro = false, submit
           <label htmlFor={`${formId}-contact`}>{method === "Telegram" || method === "Max" ? "Никнейм, ссылка или телефон" : "Номер телефона"} <span aria-hidden="true">*</span></label>
           <input id={`${formId}-contact`} required maxLength={120} placeholder={hints[method]} autoComplete={method === "WhatsApp/Телефон" || method === "Viber" ? "tel" : "off"} inputMode={method === "WhatsApp/Телефон" || method === "Viber" ? "tel" : "text"} value={contact} onChange={(event) => setContact(event.target.value)} />
         </div>
+        {includeResidencyFields && (
+          <div className={styles.travelDetails}>
+            <div className={styles.field}>
+              <label htmlFor={`${formId}-citizenship`}>Гражданство <span aria-hidden="true">*</span></label>
+              <input id={`${formId}-citizenship`} required maxLength={100} autoComplete="off" placeholder="Ваше гражданство" value={citizenship} onChange={(event) => setCitizenship(event.target.value)} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor={`${formId}-residence`}>Страна проживания <span aria-hidden="true">*</span></label>
+              <input id={`${formId}-residence`} required maxLength={100} autoComplete="country-name" placeholder="Где проживаете" value={residence} onChange={(event) => setResidence(event.target.value)} />
+            </div>
+          </div>
+        )}
         <div className={styles.field}>
           <label htmlFor={`${formId}-message`}>Куда собираетесь / ваш вопрос <span aria-hidden="true">*</span></label>
           <textarea id={`${formId}-message`} rows={3} required minLength={4} maxLength={2000} placeholder="Например: нужна туристическая виза в Японию" value={message} onChange={(event) => setMessage(event.target.value)} />
