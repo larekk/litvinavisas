@@ -1,0 +1,123 @@
+/* New Zealand, Australia and Montenegro — shared VIZERA light/dark theme tokens. */
+.preface {
+  max-width: 1030px;
+  margin: 0 0 clamp(35px, 5vw, 65px);
+  color: var(--ink);
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.7;
+}
+.preface p { margin: 0 0 19px; }
+.documentColumns, .documentRows { display: grid; gap: 23px 34px; }
+.documentColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.documentRows { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+.documentEntry {
+  min-width: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.documentEntry strong { font-weight: 600; color: var(--ink); font-size: clamp(17px, 1.5vw, 20px); }
+.documentEntry p { margin: 0; color: var(--muted); line-height: 1.65; font-size: clamp(15px, 1.3vw, 17px); }
+.textAction { display: inline-flex; color: var(--orange); font-weight: 600; font-size: 15px; line-height: 1.5; text-underline-offset: 3px; text-decoration: underline; }
+.textAction:hover { color: var(--ink); }
+.optionalDownload { margin-top: 10px; }
+.optionalDownload button { padding: 8px 14px; min-height: 36px; font-size: 12px; }
+.bundle {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: clamp(23px, 3vw, 38px);
+  margin: 29px 0;
+  color: var(--ink);
+}
+.bundle h3 { font-size: clamp(22px, 2.4vw, 32px); margin: 0 0 14px; }
+.bundle p { font-size: clamp(15px, 1.4vw, 18px); margin: 0 0 20px; line-height: 1.65; max-width: 930px; color: var(--muted); }
+.bundlePrice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 17px; margin-bottom: 20px; }
+.bundlePrice strong { font-size: clamp(29px, 3vw, 42px); font-weight: 600; color: var(--ink); }
+.bundlePrice del { font-size: 18px; color: var(--muted); }
+.timing { margin-top: 40px; }
+.timing p { color: var(--muted); font-size: clamp(16px, 1.4vw, 18px); line-height: 1.7; margin: 0 0 16px; }
+.timing h3 { font-size: clamp(21px, 2.3vw, 29px); margin: 0; line-height: 1.35; }
+.simplePrice {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  border-bottom:1px solid var(--line);
+  padding:25px 0;
+  font-size:clamp(17px, 1.6vw, 20px);
+}
+.simplePrice strong { font-size: clamp(26px, 2.9vw, 36px); font-weight:600; }
+.threeSteps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; margin:0; padding:0; gap:20px; }
+.threeSteps li { min-width:0; border-top:1px solid var(--line); padding:22px 0; }
+.threeSteps span { color:var(--orange); font-size:13px; font-weight:600; letter-spacing:.1em; }
+.threeSteps p { color:var(--ink); font-size:clamp(16px,1.4vw,19px); line-height:1.55; margin:15px 0 0; }
+.stepsAndPrice { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr); align-items:start; gap:clamp(30px,5vw,86px); }
+.stepsAndPrice p { color:var(--muted); font-size:16px; line-height:1.65; }
+.stepsAndPrice ol { margin-top:26px; }
+.stepsAndPrice ol li strong { color:var(--ink); font-size:clamp(17px,1.5vw,20px); }
+.stepsAndPrice ol li p { margin:8px 0 0; }
+.priceAside { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:clamp(23px,3vw,38px); }
+.priceAside h3 { font-size:clamp(22px,2.4vw,30px); margin:0 0 20px; }
+.priceAside strong { display:block; font-size:clamp(30px,3vw,43px); margin-bottom:15px; }
+.priceAside p { font-size:15px; color:var(--muted); line-height:1.6; margin:0; }
+.montenegroHero { background:var(--soft); padding:clamp(44px,6vw,84px) 0; }
+.montenegroTitle { display:flex; align-items:center; justify-content:space-between; gap:22px; margin-bottom:35px; }
+.montenegroTitle h1 { margin:0; font-size:clamp(48px,6vw,88px); line-height:1.06; }
+.montenegroCopy { max-width:1040px; font-size:clamp(17px,1.5vw,20px); color:var(--ink); line-height:1.7; }
+.montenegroCopy > p { margin:0 0 22px; }
+.montenegroCopy strong { font-weight:600; }
+.freeEntryGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 36px; max-width:830px; margin:27px 0 33px; }
+.freeEntryGrid span { color:var(--ink); font-size:clamp(16px,1.4vw,19px); }
+.purposeGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(17px,3vw,45px); }
+.purposeGrid article { border-top:1px solid var(--orange); padding:22px 0 0; }
+.purposeGrid h3 { font-size:clamp(23px,2.4vw,33px); margin:0 0 15px; }
+.purposeGrid p { font-size:16px; line-height:1.65; color:var(--muted); margin:0; }
+.formColumns { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:clamp(25px,6vw,90px); }
+.formColumns > div:last-child > p:first-child { font-size:17px; line-height:1.7; margin:0 0 23px; color:var(--muted); }
+.documentDisclosure { background:var(--paper); border:1px solid var(--line); border-radius:6px; margin-bottom:16px; }
+.documentDisclosure summary {
+  list-style:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:22px 24px;
+  font-size:17px;
+  font-weight:600;
+}
+.documentDisclosure summary::-webkit-details-marker { display:none; }
+.documentDisclosure summary span { color:var(--orange); font-size:27px; font-weight:300; }
+.documentDisclosure[open] summary span { transform:rotate(45deg); }
+.documentDisclosure > div { padding:0 24px 23px; border-top:1px solid var(--line); }
+.documentDisclosure ol { padding-left:25px; margin:21px 0; }
+.documentDisclosure li { font-size:16px; line-height:1.6; padding:7px 0; }
+.documentDisclosure p { font-size:14px; color:var(--muted); line-height:1.65; }
+.questionnaireButton { display:inline-flex; align-items:center; justify-content:center; padding:12px 19px; border:1px solid var(--orange); border-radius:5px; background:var(--paper); color:var(--ink); font-weight:600; font-size:14px; }
+.questionnaireButton:hover { background:var(--soft); color:var(--orange); }
+.montenegroPrices { border:1px solid var(--line); border-radius:7px; background:var(--paper); padding:clamp(22px,3vw,37px); max-width:1000px; }
+.montenegroPrices > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:start; border-bottom:1px solid var(--line); padding:20px 0; }
+.montenegroPrices > div:first-child { padding-top:0; }
+.montenegroPrices > div:nth-child(2) { border-bottom:0; }
+.montenegroPrices strong { color:var(--ink); font-size:clamp(17px,1.45vw,19px); }
+.montenegroPrices p { color:var(--muted); font-size:14px; line-height:1.55; margin:11px 0 0; }
+.montenegroPrices > div > span { white-space:nowrap; font-size:clamp(23px,2.7vw,34px); font-weight:600; }
+.montenegroPrices > a { margin-top:20px; }
+@media (max-width:790px) {
+  .stepsAndPrice,.formColumns { grid-template-columns:minmax(0,1fr); }
+  .threeSteps { grid-template-columns:minmax(0,1fr); gap:0; }
+  .montenegroTitle { align-items:flex-start; flex-direction:column; }
+  .purposeGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px) {
+  .documentColumns { grid-template-columns:minmax(0,1fr); }
+  .purposeGrid { grid-template-columns:minmax(0,1fr); gap:25px; }
+  .freeEntryGrid { gap:13px; }
+  .montenegroPrices > div { grid-template-columns:minmax(0,1fr); }
+  .montenegroPrices > div > span { font-size:28px; }
+}

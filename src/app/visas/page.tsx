@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { regions } from "@/lib/data";
 import type { Destination } from "@/lib/data";
-import { lowestRub, formatRub } from "@/lib/visaPrices";
 import styles from "./DirectionsDirectory.module.css";
 import ContactForm from "@/components/ContactForm";
 
@@ -29,7 +28,7 @@ const asiaDirections = [
 const africaDirections = ["ЮАР", "Кения", "Танзания"];
 const destinations = regions.flatMap((region) => region.countries);
 const schengenDirections = regions.find((region) => region.slug === "europe")!.countries.filter(
-  (destination) => Boolean(destination.slug) && destination.slug !== "cyprus",
+  (destination) => Boolean(destination.slug) && destination.slug !== "cyprus" && destination.slug !== "montenegro",
 );
 
 function getDestination(name: string): Destination {
@@ -40,7 +39,6 @@ function getDestination(name: string): Destination {
 
 function DirectionLink({ name }: { name: string }) {
   const destination = getDestination(name);
-  const price = lowestRub(destination.slug ?? destination.id);
   const hasPage = Boolean(destination.slug);
 
   return (
@@ -52,16 +50,16 @@ function DirectionLink({ name }: { name: string }) {
     >
       <span className={styles.directionInfo}>
         <strong>{destination.name}</strong>
-        <span className={styles.directionDetail}>{price != null ? `от ${formatRub(price)}` : "Оставить заявку"}</span>
+        <span className={styles.directionDetail}>Подробнее</span>
       </span>
       <span className={styles.arrow} aria-hidden="true">↗</span>
     </Link>
   );
 }
 
-function SchengenCard({ title }: { title: string }) {
+function SchengenCard({ title, id }: { title: string; id: string }) {
   return (
-    <details className={styles.schengenCard}>
+    <details id={id} className={styles.schengenCard} style={{ scrollMarginTop: 88 }}>
       <summary>
         <strong>{title}</strong>
         <span className={styles.schengenAction}>Все страны <span aria-hidden="true">↗</span></span>
@@ -103,8 +101,8 @@ export default function VisasPage() {
             <h2 className={styles.catalogTitle} id="directions-heading">Все направления</h2>
 
             <div className={styles.schengenGrid} id="europe">
-              <SchengenCard title="Шенген в Беларуси" />
-              <SchengenCard title="Шенген в России" />
+              <SchengenCard title="Шенген в Беларуси" id="schengen-belarus" />
+              <SchengenCard title="Шенген в России" id="schengen-russia" />
             </div>
 
             <div className={styles.regionAnchors} aria-hidden="true">

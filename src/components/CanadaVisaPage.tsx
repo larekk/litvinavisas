@@ -26,7 +26,7 @@ export default function CanadaVisaPage() {
           <div className={styles.breadcrumbs}>
             <Link href="/visas">Все направления</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/visas#americas">Северная и Южная Америка</Link>
+            <span>Канада</span>
           </div>
           <div className={styles.heroSplit}>
             <div>

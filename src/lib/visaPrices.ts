@@ -44,6 +44,10 @@ export const visaPrices: Record<string, VisaServicePrice[]> = {
     { label: "Со своим билетом", rub: 20000 },
     { label: "С нашим билетом", rub: 30000 },
   ],
+  montenegro: [
+    { label: "Оформление с личной подачей", rub: 15000 },
+    { label: "Оформление под ключ без личного присутствия", rub: 38000 },
+  ],
   usa: [
     { label: "Взрослый", rub: 45000 },
     { label: "Ребёнок до 14 лет", rub: 40000 },

@@ -26,7 +26,7 @@ export type CountryPage = {
 const europeSlugs: Record<string, string> = {
   "Италия": "italy", "Испания": "spain", "Германия": "germany",
   "Греция": "greece", "Польша": "poland", "Франция": "france",
-  "Болгария": "bulgaria", "Венгрия": "hungary", "Кипр": "cyprus",
+  "Болгария": "bulgaria", "Венгрия": "hungary", "Кипр": "cyprus", "Черногория": "montenegro",
 };
 
 export const regions: Region[] = [
@@ -126,6 +126,10 @@ export const countries: CountryPage[] = [
     ],
   },
   ...otherEuropeanCountries,
+  {
+    slug: "montenegro", name: "Черногория", title: "Черногория", region: "europe",
+    intro: "", types: [],
+  },
   {
     slug: "usa", name: "США", title: "Виза в США", region: "americas", tildaPageId: "98036086",
     intro: "Поможем подготовить документы, заполнить анкету и организовать подачу с учётом вашей ситуации.",

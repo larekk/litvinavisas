@@ -8,6 +8,8 @@ import VisaPriceList from "@/components/VisaPriceList";
 import UkVisaPage from "@/components/UkVisaPage";
 import UsaVisaPage from "@/components/UsaVisaPage";
 import CanadaVisaPage from "@/components/CanadaVisaPage";
+import { NewZealandVisaPage, AustraliaVisaPage } from "@/components/OceaniaVisaPages";
+import MontenegroVisaPage from "@/components/MontenegroVisaPage";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -41,10 +43,12 @@ export default async function DirectionPage({ params }: Props) {
 
   const country = countries.find((item) => item.slug === slug);
   if (!country) notFound();
-  const parent = regions.find((item) => item.slug === country.region);
   if (country.slug === "uk") return <UkVisaPage />;
   if (country.slug === "usa") return <UsaVisaPage />;
   if (country.slug === "canada") return <CanadaVisaPage />;
+  if (country.slug === "australia") return <AustraliaVisaPage />;
+  if (country.slug === "new-zealand") return <NewZealandVisaPage />;
+  if (country.slug === "montenegro") return <MontenegroVisaPage />;
 
   if (country.region === "europe") return (
     <>
@@ -53,8 +57,6 @@ export default async function DirectionPage({ params }: Props) {
           <div className="france-visa-hero__copy">
             <div className="breadcrumbs">
               <Link href="/visas">Все направления</Link>
-              <span> / </span>
-              <Link href="/visas#europe">Европа</Link>
               <span> / </span>
               <span>{country.name}</span>
             </div>
@@ -140,7 +142,7 @@ export default async function DirectionPage({ params }: Props) {
   );
 
   return <>
-    <section className="page-hero"><div className="container"><div className="breadcrumbs"><Link href="/visas">Визы</Link><span> / </span><Link href={`/visas#${country.region}`}>{parent?.title}</Link><span> / </span><span>{country.name}</span></div><Eyebrow>ВИЗОВОЕ НАПРАВЛЕНИЕ</Eyebrow><h1>{country.title}</h1><p>{country.intro}</p><VisaPriceList slug={country.slug} /><Link className="button button-dark" href="/contacts#contact-form">Оставить заявку ↗</Link></div></section>
+    <section className="page-hero"><div className="container"><div className="breadcrumbs"><Link href="/visas">Все направления</Link><span> / </span><span>{country.name}</span></div><Eyebrow>ВИЗОВОЕ НАПРАВЛЕНИЕ</Eyebrow><h1>{country.title}</h1><p>{country.intro}</p><VisaPriceList slug={country.slug} /><Link className="button button-dark" href="/contacts#contact-form">Оставить заявку ↗</Link></div></section>
     <section className="section"><div className="container"><div className="section-heading"><h2>Варианты оформления</h2><p>Перечень ориентировочный. Подходящая категория зависит от гражданства, цели поездки и актуальных требований.</p></div><div className="info-grid">{country.types.map((item, index) => <article className="info-card" key={item.title}><span className="card-index">0{index + 1}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
     <section className="section soft-section"><div className="container two-col"><div><Eyebrow>КАК МЫ МОЖЕМ ПОМОЧЬ</Eyebrow><h2>Сопровождение<br />под вашу задачу.</h2></div><div className="body-copy"><p><strong>Полное сопровождение.</strong> Разбираем ситуацию, помогаем подготовить анкеты и комплект документов и объясняем порядок действий.</p><p><strong>Отдельные услуги.</strong> Можно обратиться за консультацией, заполнением или проверкой анкеты, подготовкой к подаче.</p><p className="fineprint">Визовые требования меняются. Перед подачей проверяйте действующие условия в официальных источниках.</p></div></div></section>
     {questionnaireSlugs.some((item) => item === country.slug) && (
