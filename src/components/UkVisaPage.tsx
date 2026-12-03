@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { CtaBand, Eyebrow } from "@/components/SectionParts";
+import { CtaBand } from "@/components/SectionParts";
 import BlankQuestionnaireDownload from "@/components/BlankQuestionnaireDownload";
-import { visaPrices, formatRub } from "@/lib/visaPrices";
+import { visaPrices } from "@/lib/visaPrices";
 import styles from "./UkVisaPage.module.css";
 
 const documentItems = [
@@ -59,17 +59,15 @@ export default function UkVisaPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.visaOptions}`} aria-labelledby="uk-types-heading">
+      <section className={`section ${styles.visaOptions}`} aria-label="Standard Visitor и ETA">
         <div className="container">
-          <Eyebrow>ВАРИАНТЫ ОФОРМЛЕНИЯ</Eyebrow>
-          <h2 id="uk-types-heading" className={styles.sectionTitle}>Визы и разрешения</h2>
           <div className={styles.optionRow}>
-            <div><h3>Standard Visitor</h3><span>Виза на 6 месяцев, 2 года, 5 или 10 лет</span></div>
+            <div><h3>Standard Visitor</h3><span>— Виза на 6 месяцев, 2 года, 5 или 10 лет.</span></div>
             <p>Для краткосрочных поездок: туризм, посещение родственников и друзей, деловые встречи или короткое обучение.</p>
           </div>
           <div className={styles.optionRow}>
-            <div><h3>ETA</h3><span>Электронное разрешение на поездку</span></div>
-            <p>Для тех, кому оно доступно по гражданству.</p>
+            <div><h3>ETA</h3></div>
+            <p>— Электронное разрешение на поездку для тех, кому оно доступно по гражданству.</p>
           </div>
         </div>
       </section>
@@ -78,7 +76,6 @@ export default function UkVisaPage() {
         <div className="container">
           <div className={styles.documentsIntro}>
             <div>
-              <Eyebrow>ПОДГОТОВКА К ПОДАЧЕ</Eyebrow>
               <h2 id="uk-documents-heading" className={styles.sectionTitle}>Что нужно для получения визы?</h2>
             </div>
             <p>Для британской визы важно не только показать, что у вас достаточно денег на поездку, но и подтвердить, откуда вы получаете доход и что связывает вас со страной проживания.</p>
@@ -93,7 +90,6 @@ export default function UkVisaPage() {
               ))}
               <li className={styles.questionnaireRow}>
                 <strong>Анкета-опросник.</strong>
-                <span>Для подготовки данных к заполнению британского визового заявления.</span>
                 <div className={styles.questionnaireActions}>
                   <Link className="button button-dark" href="/questionnaire/uk/">Заполнить онлайн ↗</Link>
                   <BlankQuestionnaireDownload slug="uk" className={styles.downloadButton} />
@@ -111,7 +107,6 @@ export default function UkVisaPage() {
 
       <section className={`section ${styles.steps}`} aria-labelledby="uk-steps-heading">
         <div className="container">
-          <Eyebrow>ПОРЯДОК ОФОРМЛЕНИЯ</Eyebrow>
           <h2 id="uk-steps-heading" className={styles.sectionTitle}>С чего начать? Какие этапы?</h2>
           <ol className={styles.stepsList}>
             {stages.map((step, index) => (
@@ -126,13 +121,12 @@ export default function UkVisaPage() {
 
       <section className={`section ${styles.pricing}`} aria-labelledby="uk-pricing-heading">
         <div className="container">
-          <Eyebrow>ТАРИФЫ</Eyebrow>
           <h2 id="uk-pricing-heading" className={styles.sectionTitle}>Стоимость оформления</h2>
           <div className={styles.priceGrid}>
             {prices.map((price) => (
               <div className={styles.priceItem} key={price.label}>
                 <span>{price.label}</span>
-                <strong>{formatRub(price.rub)}</strong>
+                <strong>{price.rub.toLocaleString("ru-RU")} ₽</strong>
               </div>
             ))}
           </div>
@@ -145,7 +139,7 @@ export default function UkVisaPage() {
           <div className={styles.noticeInner}>
             <span className={styles.noticeIcon} aria-hidden="true">!</span>
             <div>
-              <h2 id="uk-notice-heading">Важно! Планируйте оформление заранее.</h2>
+              <h2 id="uk-notice-heading">ВАЖНО! Планируйте оформление заранее.</h2>
               <p>Рекомендуем начинать подготовку за 3–4 месяца до поездки.</p>
             </div>
           </div>
@@ -154,7 +148,6 @@ export default function UkVisaPage() {
 
       <section className={`section ${styles.story}`} aria-labelledby="uk-story-heading">
         <div className="container">
-          <Eyebrow>VIZERA / ВЕЛИКОБРИТАНИЯ</Eyebrow>
           <h2 id="uk-story-heading">И ещё кое-что о британской визе</h2>
           <p className={styles.storyLead}>Британская виза может стать хорошим дополнением к вашей истории путешествий.</p>
           <p>Великобритания внимательно проверяет заявления, поэтому полученная виза и поездки по ней без нарушений могут стать дополнительным плюсом при оформлении виз в другие страны.</p>
@@ -162,7 +155,7 @@ export default function UkVisaPage() {
       </section>
 
       <div id="uk-application" className={styles.formAnchor}>
-        <CtaBand title="Заинтересовала виза? Или остались вопросы?" description="Расскажите о своей поездке, и мы обсудим дальнейшие шаги." hideEyebrow />
+        <CtaBand title="Заинтересовала виза? Или остались вопросы?" description="" hideEyebrow />
       </div>
     </>
   );
