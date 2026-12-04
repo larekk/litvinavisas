@@ -121,3 +121,44 @@
   .montenegroPrices > div { grid-template-columns:minmax(0,1fr); }
   .montenegroPrices > div > span { font-size:28px; }
 }
+
+/* Consistent country pages — Cyprus, Ireland, Montenegro — use VIZERA theme variables. */
+.bodyLead { max-width:900px; margin:0 0 25px; color:var(--ink); font-size:clamp(17px,1.55vw,20px); line-height:1.75; }
+.montenegroHeroGrid { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); align-items:center; gap:clamp(25px,6vw,84px); }
+.montenegroHeroCopy { min-width:0; }
+.montenegroHeroCopy h1 { margin:20px 0 30px; font-size:clamp(47px,7vw,100px); line-height:1.08; }
+.montenegroCopy { max-width:1010px; }
+.priceRegions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:clamp(17px,3vw,34px); margin-bottom:27px; }
+.priceRegion { padding:clamp(20px,3vw,32px); background:var(--paper); border:1px solid var(--line); border-radius:7px; }
+.priceRegion h3 { font-size:12px; color:var(--orange); font-weight:600; letter-spacing:.12em; margin:0 0 18px; }
+.pricingLine { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:14px; padding:18px 0; border-top:1px solid var(--line); }
+.pricingLine strong { font-size:clamp(15px,1.35vw,18px); font-weight:550; color:var(--ink); line-height:1.5; }
+.pricingLine span { white-space:nowrap; color:var(--ink); font-size:clamp(17px,1.6vw,23px); font-weight:600; }
+.pricingLine p { font-size:13px; color:var(--muted); line-height:1.55; margin:6px 0 0; }
+.countryPrices { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(33px,5vw,65px); }
+.countryPriceSection { max-width:1000px; }
+.countryPriceSection h2 { margin-bottom:28px; }
+.countryPriceSection .pricingLine { padding:22px 4px; }
+.priceNote { margin:5px 0 19px; font-size:14px; color:var(--muted); line-height:1.6; }
+.highlightLine { padding:20px!important; background:var(--paper); border-radius:5px; border:1px solid var(--line)!important; }
+.documentGroupTitle { margin:25px 0 10px; font-size:17px; color:var(--ink); }
+.documentDisclosure > div > .documentGroupTitle:first-child { margin-top:23px; }
+.documentDisclosure > div > .documentGroupTitle:not(:first-child) { border-top:1px solid var(--line); padding-top:23px; }
+.checkList { list-style:none; margin:26px 0 36px; padding:0; }
+.checkList li { color:var(--ink); font-size:clamp(16px,1.45vw,19px); line-height:1.6; padding:8px 0; }
+.checkList li:before { content:"✓"; color:var(--orange); margin-right:15px; }
+.irelandProcessing { max-width:920px; padding:22px 27px; border-left:3px solid var(--orange); background:var(--soft); }
+.irelandProcessing h3 { margin:0 0 12px; font-size:clamp(20px,2.1vw,27px); }
+.irelandProcessing p { font-size:clamp(16px,1.4vw,18px); line-height:1.6; color:var(--muted); margin:0; }
+.irelandContact { background:var(--paper); padding:clamp(55px,7vw,100px) 0; scroll-margin-top:70px; }
+.irelandContact > div { max-width:900px; }
+@media (max-width:760px) {
+  .montenegroHeroGrid,.priceRegions { grid-template-columns:minmax(0,1fr); }
+  .montenegroHeroCopy h1 { font-size:clamp(46px,9vw,66px); }
+  .priceRegion { padding:19px; }
+}
+@media (max-width:460px) {
+  .pricingLine { grid-template-columns:minmax(0,1fr); gap:7px; }
+  .pricingLine span { font-size:22px; }
+  .highlightLine { padding:17px!important; }
+}

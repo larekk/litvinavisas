@@ -18,6 +18,8 @@ const assets = [
   { file: "destinations/japan.jpg", photo: "photo-1758940887296-f564f07e295d", width: 1400, quality: 80 },
   { file: "destinations/india.jpg", photo: "photo-1565505204576-1cc4b41662eb", width: 1400, quality: 80 },
   { file: "destinations/cyprus.jpg", photo: "photo-1622632982284-a93be11f25da", width: 1400, quality: 80 },
+  { file: "destinations/montenegro.jpg", url: "https://images.pexels.com/photos/19174583/pexels-photo-19174583.jpeg?auto=compress&cs=tinysrgb&w=1400", width: 1400 },
+  { file: "destinations/ireland.jpg", url: "https://images.pexels.com/photos/34443705/pexels-photo-34443705.jpeg?auto=compress&cs=tinysrgb&w=1400", width: 1400 },
 ];
 
 async function fetchPhoto(asset) {
@@ -30,12 +32,12 @@ async function fetchPhoto(asset) {
     }
   } catch {}
   await mkdir(join("public", "images", asset.file.split("/").slice(0, -1).join("/")), { recursive: true });
-  const url = "https://images.unsplash.com/" + asset.photo
-    + "?fm=jpg&fit=crop&auto=compress&w=" + asset.width + (asset.height ? "&h=" + asset.height : "") + "&q=" + asset.quality;
+  const url = asset.url || ("https://images.unsplash.com/" + asset.photo
+    + "?fm=jpg&fit=crop&auto=compress&w=" + asset.width + (asset.height ? "&h=" + asset.height : "") + "&q=" + asset.quality);
 
   for (let attempt=1;attempt<=3;attempt++) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+      const response = await fetch(url, { signal: AbortSignal.timeout(45000), headers: { "User-Agent": "Mozilla/5.0 (compatible; VIZERA-asset-import/1.0)" } });
       if (!response.ok) throw new Error("HTTP " + response.status);
       if (!response.headers.get("content-type")?.startsWith("image/"))
         throw new Error("Response is not an image");

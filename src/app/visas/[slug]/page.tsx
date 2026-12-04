@@ -10,6 +10,8 @@ import UsaVisaPage from "@/components/UsaVisaPage";
 import CanadaVisaPage from "@/components/CanadaVisaPage";
 import { NewZealandVisaPage, AustraliaVisaPage } from "@/components/OceaniaVisaPages";
 import MontenegroVisaPage from "@/components/MontenegroVisaPage";
+import CyprusVisaPage from "@/components/CyprusVisaPage";
+import IrelandVisaPage from "@/components/IrelandVisaPage";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -49,6 +51,8 @@ export default async function DirectionPage({ params }: Props) {
   if (country.slug === "australia") return <AustraliaVisaPage />;
   if (country.slug === "new-zealand") return <NewZealandVisaPage />;
   if (country.slug === "montenegro") return <MontenegroVisaPage />;
+  if (country.slug === "cyprus") return <CyprusVisaPage />;
+  if (country.slug === "ireland") return <IrelandVisaPage />;
 
   if (country.region === "europe") return (
     <>

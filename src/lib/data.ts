@@ -39,7 +39,7 @@ export const regions: Region[] = [
   {
     slug: "uk-ireland", title: "Великобритания и Ирландия", tildaPageId: "83368476",
     description: "Подскажем, какое оформление требуется для вашей поездки в Великобританию или Ирландию.",
-    countries: [{ name: "Великобритания", slug: "uk", id: "uk" }, { name: "Ирландия", id: "ireland" }],
+    countries: [{ name: "Великобритания", slug: "uk", id: "uk" }, { name: "Ирландия", slug: "ireland", id: "ireland" }],
   },
   {
     slug: "americas", title: "Северная и Южная Америка", tildaPageId: "83370876",
@@ -126,6 +126,10 @@ export const countries: CountryPage[] = [
     ],
   },
   ...otherEuropeanCountries,
+  {
+    slug: "ireland", name: "Ирландия", title: "Ирландия", region: "uk-ireland",
+    intro: "", types: [],
+  },
   {
     slug: "montenegro", name: "Черногория", title: "Черногория", region: "europe",
     intro: "", types: [],

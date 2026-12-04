@@ -3,6 +3,8 @@ import { CtaBand, Eyebrow } from "@/components/SectionParts";
 import uk from "./UkVisaPage.module.css";
 import s from "./VisaDestinationDetails.module.css";
 
+const photoBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 const freeEntryCountries = [
   "Страны Шенгенского соглашения", "Австралия",
   "Великобритания", "Ирландия",
@@ -34,18 +36,27 @@ export default function MontenegroVisaPage() {
             <span aria-hidden="true">/</span>
             <span>Черногория</span>
           </div>
-          <Eyebrow>ВИЗОВОЕ НАПРАВЛЕНИЕ</Eyebrow>
-          <div className={s.montenegroTitle}>
-            <h1 id="montenegro-title">Черногория</h1>
-            <Link className="button button-dark" href="#montenegro-application">Оставить заявку ↗</Link>
+          <div className={s.montenegroHeroGrid}>
+            <div className={s.montenegroHeroCopy}>
+              <Eyebrow>ВИЗОВОЕ НАПРАВЛЕНИЕ</Eyebrow>
+              <h1 id="montenegro-title">Черногория</h1>
+              <Link className="button button-dark" href="#montenegro-application">Оставить заявку ↗</Link>
+            </div>
+            <figure className={uk.heroMedia}>
+              <img src={photoBasePath + "/images/destinations/montenegro.jpg"} alt="Пераст, Черногория" width={1400} height={960} />
+            </figure>
           </div>
+        </div>
+      </section>
 
+      <section className={"section " + uk.visaOptions}>
+        <div className="container">
           <div className={s.montenegroCopy}>
             <p><strong>С 1 ноября 2026 года безвизовый въезд в Черногорию для граждан России и Беларуси отменён. Теперь для поездки потребуется черногорская виза.</strong></p>
             <p>Но не спешите оформлять ещё одну визу. Возможно, у вас уже есть всё необходимое для поездки.</p>
             <p>Для пребывания в Черногории до 30 дней получать черногорскую визу не нужно обладателям действующей визы или ВНЖ следующих стран:</p>
             <div className={s.freeEntryGrid}>
-              {freeEntryCountries.map((country) => <span key={country}>{country}</span>)}
+              {freeEntryCountries.map((country) => <span key={country}>• {country}</span>)}
             </div>
             <p>Если ничего из перечисленного выше у вас нет, необходимо заранее оформить визу Черногории.</p>
           </div>
@@ -71,7 +82,7 @@ export default function MontenegroVisaPage() {
           <div className={s.formColumns}>
             <div>
               <Eyebrow>ПОДГОТОВКА К ПОДАЧЕ</Eyebrow>
-              <h2 className={uk.sectionTitle} id="montenegro-documents">Документы<br />и опросный лист</h2>
+              <h2 className={uk.sectionTitle} id="montenegro-documents">Документы и опросный лист</h2>
             </div>
             <div>
               <p>Ниже — ориентировочный список документов. Раскройте его, чтобы посмотреть, с чего можно начать подготовку.</p>
@@ -90,21 +101,31 @@ export default function MontenegroVisaPage() {
 
       <section className={"section " + uk.pricing} aria-labelledby="montenegro-prices">
         <div className="container">
-          <h2 className={uk.sectionTitle} id="montenegro-prices">Стоимость оформления</h2>
-          <div className={s.montenegroPrices}>
-            <div>
-              <div>
-                <strong>Оформление с личной подачей</strong>
-                <p>Визовые сборы оплачиваются отдельно во время личной подачи.</p>
+          <h2 className={uk.sectionTitle} id="montenegro-prices">Стоимость сопровождения</h2>
+          <div className={s.priceRegions}>
+            <article className={s.priceRegion}>
+              <h3>В РОССИИ</h3>
+              <div className={s.pricingLine}>
+                <div>
+                  <strong>Оформление с личной подачей</strong>
+                  <p>Визовые сборы оплачиваются отдельно во время личной подачи.</p>
+                </div>
+                <span>18 000 руб.</span>
               </div>
-              <span>15 000 ₽</span>
-            </div>
-            <div>
-              <div><strong>Оформление под ключ без личного присутствия</strong></div>
-              <span>38 000 ₽</span>
-            </div>
-            <Link className="button button-dark" href="#montenegro-application">Оставить заявку ↗</Link>
+              <div className={s.pricingLine}>
+                <strong>Оформление под ключ без личного присутствия</strong>
+                <span>38 000 руб.</span>
+              </div>
+            </article>
+            <article className={s.priceRegion}>
+              <h3>В БЕЛАРУСИ</h3>
+              <div className={s.pricingLine}>
+                <strong>Оформление с личной подачей</strong>
+                <span>400 бел. руб.</span>
+              </div>
+            </article>
           </div>
+          <Link className="button button-dark" href="#montenegro-application">Оставить заявку ↗</Link>
         </div>
       </section>
 
