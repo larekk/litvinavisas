@@ -61,7 +61,7 @@ export default function CanadaVisaPage() {
           <h2 className={styles.sectionTitle} id="canada-documents-heading">Что нужно для получения визы?</h2>
           <p className={styles.documentsLead}>Если кратко — нужно собрать максимально подробную информацию о себе.</p>
           <div className={styles.documentsContent}>
-            <p className={styles.documentsLead}>Паспорта, документы о работе, финансах, семье и имуществе, детали планируемой поездки и заполненная анкета-опросник.</p>
+            <p className={styles.documentsLead}><strong>Паспорта, документы о работе, финансах, семье и имуществе, детали планируемой поездки и заполненная анкета-опросник.</strong></p>
             <p className={styles.note}><Link href="/questionnaire/canada/">Ссылка на анкету-опросник ↗</Link></p>
             <p className={styles.documentsLead}><strong>Дополнительно для детей.</strong> Свидетельство о рождении, согласие родителей при необходимости и другие документы в зависимости от того, с кем путешествует ребёнок.</p>
             <p className={styles.note}>Это примерный список. Документы собираем в электронном виде. Всё, что возможно, готовим сразу на английском языке, с остальными переводами помогаем.</p>
@@ -103,7 +103,7 @@ export default function CanadaVisaPage() {
             </div>
           )}
           <p className={styles.consularFee}>Визовые сборы включены в стоимость.</p>
-          <p className={styles.priceFootnote}>Помощь с подачей паспорта на вклейку и услуги визового центра оплачиваются дополнительно. Стоимость зависит от страны подачи.</p>
+          <p className={styles.canadaPriceFootnote}>Помощь с подачей паспорта на вклейку и услуги визового центра оплачиваются дополнительно. Стоимость зависит от страны подачи.</p>
         </div>
       </section>
 

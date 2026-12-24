@@ -291,3 +291,15 @@
 }
 .servicesNotice strong { flex:0 0 auto; color:var(--orange); font-size:22px; line-height:1.15; }
 .servicesNotice + .serviceRows { margin-top:0; }
+
+/* Improve readability of the Canadian passport-handling surcharge, in both site themes. */
+.canadaPriceFootnote {
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--ink);
+  padding-left: 18px;
+  border-left: 3px solid var(--orange);
+  margin: 22px 0 0;
+  max-width: 930px;
+}

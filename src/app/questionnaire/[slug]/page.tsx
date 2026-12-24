@@ -32,7 +32,7 @@ export default async function CountryQuestionnairePage({ params }: Props) {
             <span> / </span>
             <span>Опросный лист</span>
           </div>
-          {!["uk", "usa", "australia"].includes(slug) && <p className="eyebrow">ВИЗОВЫЙ ОПРОСНИК</p>}
+          {!["uk", "usa", "australia", "new-zealand", "canada", "montenegro", "cyprus"].includes(slug) && <p className="eyebrow">ВИЗОВЫЙ ОПРОСНИК</p>}
           <h1>Опросный лист<br />{questionnaire.country}</h1>
           <p>{questionnaire.subtitle}</p>
         </div>
