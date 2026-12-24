@@ -12,23 +12,25 @@ import { NewZealandVisaPage, AustraliaVisaPage } from "@/components/OceaniaVisaP
 import MontenegroVisaPage from "@/components/MontenegroVisaPage";
 import CyprusVisaPage from "@/components/CyprusVisaPage";
 import IrelandVisaPage from "@/components/IrelandVisaPage";
+import SchengenRussiaPage from "@/components/SchengenRussiaPage";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return [...regions, ...countries].map((entry) => ({ slug: entry.slug }));
+  return [...regions, ...countries].map((entry) => ({ slug: entry.slug })).concat([{ slug: "schengen-russia" }]);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = regions.find((item) => item.slug === slug) ?? countries.find((item) => item.slug === slug);
-  return { title: page?.title ?? "Направление" };
+  return { title: slug === "schengen-russia" ? "Шенген в России" : (page?.title ?? "Направление") };
 }
 
 export default async function DirectionPage({ params }: Props) {
   const { slug } = await params;
+  if (slug === "schengen-russia") return <SchengenRussiaPage />;
   const region = regions.find((item) => item.slug === slug);
   if (region) return <>
     <section className="page-hero"><div className="container"><div className="breadcrumbs"><Link href="/visas">Визы</Link><span> / </span><span>{region.title}</span></div><Eyebrow>НАПРАВЛЕНИЯ · РЕГИОН</Eyebrow><h1>{region.title}</h1><p>{region.description}</p></div></section>

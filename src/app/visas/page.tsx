@@ -86,6 +86,13 @@ export default function VisasPage() {
             <section className={styles.schengenFlat} id="europe" aria-labelledby="schengen-heading">
               <h3 id="schengen-heading">Шенген</h3>
               <div className={styles.directionGrid}>
+                <Link href="/visas/schengen-russia/" className={styles.directionLink} aria-label="Шенген в России — открыть направление">
+                  <span className={styles.directionInfo}>
+                    <strong>Шенген в России</strong>
+                    <span className={styles.directionDetail}>Подробнее</span>
+                  </span>
+                  <span className={styles.arrow} aria-hidden="true">↗</span>
+                </Link>
                 {schengenDirections.map((destination) => <DirectionLink key={destination.id} name={destination.name} />)}
               </div>
             </section>
