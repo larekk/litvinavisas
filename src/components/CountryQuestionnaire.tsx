@@ -7,6 +7,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState("");
   const [exporting, setExporting] = useState(false);
+  const isUK = questionnaire.slug === "uk";
 
   const groups = questionnaire.groups.map((group, groupIndex) => ({
     ...group,
@@ -32,7 +33,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
         ...group.questions.map((question) => `${question.label}: ${displayAnswer(question.id)}`),
         "",
       ]),
-      "Это внутренний опросник VIZERA, а не официальная визовая анкета.",
+      isUK ? questionnaire.subtitle : "Это внутренний опросник VIZERA, а не официальная визовая анкета.",
     ].join("\n");
   }
 
@@ -66,7 +67,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
             spacing: { after: 150 },
           })),
         ]),
-        new Paragraph({ text: "Опросник для предварительной подготовки; не является официальной визовой анкетой.", spacing: { before: 240 } }),
+        new Paragraph({ text: isUK ? questionnaire.subtitle : "Опросник для предварительной подготовки; не является официальной визовой анкетой.", spacing: { before: 240 } }),
       ];
       const doc = new Document({
         creator: "VIZERA",
@@ -82,7 +83,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
       link.click();
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 30000);
-      setFeedback("Редактируемый Word-файл готов. Текст в нём можно выделять и копировать.");
+      if (!isUK) setFeedback("Редактируемый Word-файл готов. Текст в нём можно выделять и копировать.");
     } catch {
       setFeedback("Не удалось создать файл Word. Можно скопировать ответы или сохранить PDF.");
     } finally {
@@ -140,8 +141,10 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
       ))}
 
       <div className="schengen-questionnaire__finish">
-        <p>Это внутренний опросник VIZERA для подготовки к консультации и заполнению документов. Он не заменяет официальную анкету для визы в {questionnaire.country}. Некоторые вопросы могут не относиться к вашей ситуации — такие пункты можно пропустить.</p>
-        <p>Анкета может содержать персональные, семейные и другие чувствительные сведения. Сохраняйте документы в защищённом месте и передавайте только тем, кому доверяете.</p>
+        {!isUK && <>
+          <p>Это внутренний опросник VIZERA для подготовки к консультации и заполнению документов. Он не заменяет официальную анкету для визы в {questionnaire.country}. Некоторые вопросы могут не относиться к вашей ситуации — такие пункты можно пропустить.</p>
+          <p>Анкета может содержать персональные, семейные и другие чувствительные сведения. Сохраняйте документы в защищённом месте и передавайте только тем, кому доверяете.</p>
+        </>}
         <div className="schengen-questionnaire__buttons">
           <button type="button" className="button button-dark" onClick={downloadDocx} disabled={exporting}>Скачать Word (.docx) ↓</button>
           <button type="button" className="schengen-questionnaire__button-secondary" onClick={printPdf}>Сохранить PDF с текстом ↗</button>
@@ -163,7 +166,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
             ))}
           </section>
         ))}
-        <p>Опросник VIZERA для предварительной подготовки — не официальная визовая анкета.</p>
+        <p>{isUK ? questionnaire.subtitle : "Опросник VIZERA для предварительной подготовки — не официальная визовая анкета."}</p>
       </div>
     </div>
   );
