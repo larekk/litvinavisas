@@ -57,23 +57,6 @@ function DirectionLink({ name }: { name: string }) {
   );
 }
 
-function SchengenCard({ title, id }: { title: string; id: string }) {
-  return (
-    <details id={id} className={styles.schengenCard} style={{ scrollMarginTop: 88 }}>
-      <summary>
-        <strong>{title}</strong>
-        <span className={styles.schengenAction}>Все страны <span aria-hidden="true">↗</span></span>
-      </summary>
-      <div className={styles.schengenList}>
-        {schengenDirections.map((destination) => (
-          <Link href={`/visas/${destination.slug}`} key={destination.id}>{destination.name}<span aria-hidden="true">↗</span></Link>
-        ))}
-        <p>Возможность подачи зависит от гражданства, страны проживания и условий конкретного консульства.</p>
-      </div>
-    </details>
-  );
-}
-
 export default function VisasPage() {
   return (
     <>
@@ -100,10 +83,12 @@ export default function VisasPage() {
           <div className={styles.paper}>
             <h2 className={styles.catalogTitle} id="directions-heading">Все направления</h2>
 
-            <div className={styles.schengenGrid} id="europe">
-              <SchengenCard title="Шенген в Беларуси" id="schengen-belarus" />
-              <SchengenCard title="Шенген в России" id="schengen-russia" />
-            </div>
+            <section className={styles.schengenFlat} id="europe" aria-labelledby="schengen-heading">
+              <h3 id="schengen-heading">Шенген</h3>
+              <div className={styles.directionGrid}>
+                {schengenDirections.map((destination) => <DirectionLink key={destination.id} name={destination.name} />)}
+              </div>
+            </section>
 
             <div className={styles.regionAnchors} aria-hidden="true">
               <span id="uk-ireland" />

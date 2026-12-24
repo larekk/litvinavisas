@@ -67,7 +67,7 @@ export default function CyprusVisaPage() {
                   <p>Список документов может изменяться и дополняться в зависимости от гражданства, цели поездки и индивидуальной ситуации.</p>
                 </div>
               </details>
-              <Link className={s.questionnaireButton} href="/questionnaire/europe/">Заполнить опросный лист ↗</Link>
+              <Link className={s.questionnaireButton} href="/questionnaire/cyprus/">Заполнить опросный лист ↗</Link>
             </div>
           </div>
         </div>

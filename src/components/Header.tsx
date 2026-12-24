@@ -11,8 +11,7 @@ import styles from "./Header.module.css";
 const reviewsUrl = process.env.NEXT_PUBLIC_REVIEWS_TG_URL?.trim() || "";
 const validReviewsUrl = /^https:\/\/t\.me\/[a-zA-Z0-9_+/-]+$/.test(reviewsUrl) ? reviewsUrl : "";
 const popularCountries = [
-  { href: "/visas#schengen-belarus", name: "Шенген в Беларуси" },
-  { href: "/visas#schengen-russia", name: "Шенген в России" },
+  { href: "/visas#europe", name: "Шенген" },
   { href: "/visas/usa", name: "США" },
   { href: "/visas/uk", name: "Великобритания" },
   { href: "/visas/australia", name: "Австралия" },

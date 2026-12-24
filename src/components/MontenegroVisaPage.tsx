@@ -93,7 +93,7 @@ export default function MontenegroVisaPage() {
                   <p>Список документов может частично изменяться/дополняться в зависимости от ваших условий (гражданство и др.), а так же от типа визы, который вы бы хотели получить</p>
                 </div>
               </details>
-              <Link className={s.questionnaireButton} href="/questionnaire/europe/">Заполнить опросный лист ↗</Link>
+              <Link className={s.questionnaireButton} href="/questionnaire/montenegro/">Заполнить опросный лист ↗</Link>
             </div>
           </div>
         </div>
