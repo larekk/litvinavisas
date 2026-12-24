@@ -7,7 +7,6 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState("");
   const [exporting, setExporting] = useState(false);
-  const isUK = questionnaire.slug === "uk";
 
   const groups = questionnaire.groups.map((group, groupIndex) => ({
     ...group,
@@ -16,6 +15,23 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
       id: `country-question-${questionnaire.slug}-${groupIndex + 1}-${questionIndex + 1}`,
     })),
   }));
+
+
+  type QuestionWithId = (typeof groups)[number]["questions"][number];
+  const visibleQuestions = (questions: QuestionWithId[]) => questions.filter((question, index) => {
+    if (question.showIfYesTo) {
+      const parent = questions.find((item) => item.label === question.showIfYesTo);
+      return parent ? answers[parent.id] === "Да" : true;
+    }
+    const previous = questions[index - 1];
+    if (question.label.startsWith("Если да")
+      && previous?.type === "select"
+      && previous.options?.includes("Да")
+      && previous.options?.includes("Нет")) {
+      return answers[previous.id] === "Да";
+    }
+    return true;
+  });
 
   const update = (id: string, value: string) => {
     setAnswers((previous) => ({ ...previous, [id]: value }));
@@ -30,10 +46,10 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
       "",
       ...groups.flatMap((group) => [
         group.title,
-        ...group.questions.map((question) => `${question.label}: ${displayAnswer(question.id)}`),
+        ...visibleQuestions(group.questions).map((question) => `${question.label}: ${displayAnswer(question.id)}`),
         "",
       ]),
-      isUK ? questionnaire.subtitle : "Это внутренний опросник VIZERA, а не официальная визовая анкета.",
+      questionnaire.subtitle,
     ].join("\n");
   }
 
@@ -59,7 +75,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
         new Paragraph({ text: `Дата: ${new Date().toLocaleDateString("ru-RU")}`, spacing: { after: 260 } }),
         ...groups.flatMap((group) => [
           new Paragraph({ text: group.title, heading: HeadingLevel.HEADING_1, spacing: { before: 260, after: 140 } }),
-          ...group.questions.map((question) => new Paragraph({
+          ...visibleQuestions(group.questions).map((question) => new Paragraph({
             children: [
               new TextRun({ text: question.label + ": ", bold: true }),
               new TextRun({ text: displayAnswer(question.id) }),
@@ -67,7 +83,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
             spacing: { after: 150 },
           })),
         ]),
-        new Paragraph({ text: isUK ? questionnaire.subtitle : "Опросник для предварительной подготовки; не является официальной визовой анкетой.", spacing: { before: 240 } }),
+        new Paragraph({ text: questionnaire.subtitle, spacing: { before: 240 } }),
       ];
       const doc = new Document({
         creator: "VIZERA",
@@ -83,7 +99,6 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
       link.click();
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 30000);
-      if (!isUK) setFeedback("Редактируемый Word-файл готов. Текст в нём можно выделять и копировать.");
     } catch {
       setFeedback("Не удалось создать файл Word. Можно скопировать ответы или сохранить PDF.");
     } finally {
@@ -115,7 +130,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
           <h2>{group.title}</h2>
           {group.description && <p className="schengen-questionnaire__group-help">{group.description}</p>}
           <div className="schengen-questionnaire__fields">
-            {group.questions.map((question) => (
+            {visibleQuestions(group.questions).map((question) => (
               <div key={question.id}
                 className={`schengen-questionnaire__field ${question.wide ? "schengen-questionnaire__field--wide" : ""}`}>
                 <label htmlFor={question.id}>{question.label}</label>
@@ -141,10 +156,6 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
       ))}
 
       <div className="schengen-questionnaire__finish">
-        {!isUK && <>
-          <p>Это внутренний опросник VIZERA для подготовки к консультации и заполнению документов. Он не заменяет официальную анкету для визы в {questionnaire.country}. Некоторые вопросы могут не относиться к вашей ситуации — такие пункты можно пропустить.</p>
-          <p>Анкета может содержать персональные, семейные и другие чувствительные сведения. Сохраняйте документы в защищённом месте и передавайте только тем, кому доверяете.</p>
-        </>}
         <div className="schengen-questionnaire__buttons">
           <button type="button" className="button button-dark" onClick={downloadDocx} disabled={exporting}>Скачать Word (.docx) ↓</button>
           <button type="button" className="schengen-questionnaire__button-secondary" onClick={printPdf}>Сохранить PDF с текстом ↗</button>
@@ -158,7 +169,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
         {groups.map((group) => (
           <section key={group.title}>
             <h2>{group.title}</h2>
-            {group.questions.map((question) => (
+            {visibleQuestions(group.questions).map((question) => (
               <p key={question.id}>
                 <strong>{question.label}:</strong>{" "}
                 <span>{displayAnswer(question.id)}</span>
@@ -166,7 +177,7 @@ export default function CountryQuestionnaire({ questionnaire }: { questionnaire:
             ))}
           </section>
         ))}
-        <p>{isUK ? questionnaire.subtitle : "Опросник VIZERA для предварительной подготовки — не официальная визовая анкета."}</p>
+        <p>{questionnaire.subtitle}</p>
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ export default function BlankQuestionnaireDownload({ slug, className }: { slug: 
             spacing: { after: 190 },
           })),
         ]),
-        new Paragraph({ text: "Опросник VIZERA для подготовки; не является официальной визовой анкетой." }),
+        new Paragraph({ text: questionnaire.subtitle }),
       ];
       const doc = new Document({
         creator: "VIZERA",

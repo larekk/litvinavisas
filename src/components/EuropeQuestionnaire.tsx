@@ -122,7 +122,7 @@ export default function EuropeQuestionnaire() {
         ...group.questions.map((question) => `${question.label}: ${answers[question.id]?.trim() || "—"}`),
         "",
       ]),
-      "Предварительный опросник, не официальная визовая анкета.",
+      "Это внутренний опросник VIZERA. Он не заменяет официальную анкету для визы в Европу. Заполните как можете. Если в каких-то пунктах не знаете что ответить, пропустите.",
     ].join("\n");
   }
 
@@ -156,7 +156,7 @@ export default function EuropeQuestionnaire() {
             spacing: { after: 150 },
           })),
         ]),
-        new Paragraph({ text: "Это предварительный опросник, а не официальная визовая анкета.", spacing: { before: 240 } }),
+        new Paragraph({ text: "Это внутренний опросник VIZERA. Он не заменяет официальную анкету для визы в Европу. Заполните как можете. Если в каких-то пунктах не знаете что ответить, пропустите.", spacing: { before: 240 } }),
       ];
       const wordDoc = new Document({
         creator: "VIZERA",
@@ -172,7 +172,6 @@ export default function EuropeQuestionnaire() {
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 30000);
-      setFeedback("Файл Word сформирован. Текст в нём можно выделять, копировать и редактировать.");
     } catch {
       setFeedback("Не удалось создать файл Word. Можно скопировать ответы или сохранить PDF.");
     } finally {
@@ -231,8 +230,6 @@ export default function EuropeQuestionnaire() {
         </section>
       ))}
       <div className="schengen-questionnaire__finish">
-        <p>Это внутренний опросник VIZERA для подготовки к консультации и заполнению документов. Он не заменяет официальную визовую анкету. Требования различаются по стране, гражданству и месту подачи.</p>
-        <p>Кипр оформляет национальные визы, а не шенгенские. Для него список вопросов служит только первоначальным сбором информации.</p>
         <div className="schengen-questionnaire__buttons">
           <button type="button" className="button button-dark" onClick={downloadDocx} disabled={exporting}>Скачать Word (.docx) ↓</button>
           <button type="button" className="schengen-questionnaire__button-secondary" onClick={printPdf}>Сохранить PDF с текстом ↗</button>
@@ -253,7 +250,7 @@ export default function EuropeQuestionnaire() {
             ))}
           </section>
         ))}
-        <p>Предварительный опросник VIZERA — не официальная визовая анкета.</p>
+        <p>Это внутренний опросник VIZERA. Он не заменяет официальную анкету для визы в Европу. Заполните как можете. Если в каких-то пунктах не знаете что ответить, пропустите.</p>
       </div>
     </div>
   );
