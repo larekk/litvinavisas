@@ -40,8 +40,9 @@ export default function UsaVisaPage() {
         </div>
       </section>
 
-      <section className={"section " + styles.visaOptions} aria-label="Визы и разрешения США">
+      <section className={"section " + styles.visaOptions} aria-labelledby="usa-categories-title">
         <div className="container">
+          <h2 className={styles.sectionTitle} id="usa-categories-title">Категории виз:</h2>
           <div className={styles.optionRow}>
             <div><h3>B1/B2</h3></div>
             <p>— для туризма, частных визитов и деловых поездок.</p>
@@ -67,17 +68,17 @@ export default function UsaVisaPage() {
       <section className={"section " + styles.documents} aria-labelledby="usa-documents">
         <div className="container">
           <h2 className={styles.sectionTitle} id="usa-documents">Что нужно для получения визы?</h2>
-          <p className={styles.documentsLead}>Оформление американской визы отличается от многих других. не нужно собирать справки с работы и банковские выписки для подтверждения своего финансового положения. Необходимая информация о вас — в анкете и ваших ответах на собеседовании. Консулу не нужно видеть бумаги, чтобы поверить вам. Ему хватит беседы.</p>
+          <p className={styles.documentsLead}>Оформление американской визы отличается от многих других. Не нужно собирать справки с работы и банковские выписки для подтверждения своего финансового положения. Необходимая информация о вас — в анкете и ваших ответах на собеседовании. Консулу не нужно видеть бумаги, чтобы поверить вам. Ему хватит беседы.</p>
           <p className={styles.introEmphasis}>Чем понятнее ваша жизненная ситуация и логичнее цель поездки, тем лучше шансы.</p>
           <div className={styles.documentsContent}>
             <p className={styles.documentsLead}>Но одной хорошо заполненной анкеты недостаточно. Впереди — собеседование с консулом, который и принимает решение по визе.</p>
             <p className={styles.documentsLead}>Результат вы узнаете сразу после беседы.</p>
-            <p className={styles.documentsLead}>Для оформления визы понадобятся:</p>
+            <p className={styles.documentsLead}><strong>Для оформления визы понадобятся:</strong></p>
             <ul className={styles.documentList}>
               <li><span>паспорт;</span></li>
               <li><span>фотография в электронном и бумажном виде;</span></li>
               <li>
-                <span>заполненная анкета DS-160;</span>
+                <span>Анкета опросник для подготовки заявления DS-160</span>
                 <div className={styles.questionnaireActions}>
                   <Link className="button button-dark" href="/questionnaire/usa/">Заполнить онлайн ↗</Link>
                   <BlankQuestionnaireDownload slug="usa" className={styles.downloadButton} />
@@ -118,8 +119,8 @@ export default function UsaVisaPage() {
             ))}
           </div>
           <p className={styles.consularFee}><span aria-hidden="true">✓</span> Консульский сбор включён в стоимость.</p>
+          <p className={styles.servicesNotice}><strong aria-hidden="true">!</strong> Если полное сопровождение вам не нужно, можно обратиться за отдельной услугой:</p>
           <ul className={styles.serviceRows}>
-            <li style={{ listStyle: "none" }}>Если полное сопровождение вам не нужно, можно обратиться за отдельной услугой:</li>
             {services.map((service) => <li key={service}>{service}</li>)}
           </ul>
         </div>
