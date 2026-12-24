@@ -49,7 +49,7 @@ function OceaniaDocuments({ country }: { country: "australia" | "new-zealand" })
         <h2 className={uk.sectionTitle} id={country + "-docs-title"}>Что нужно для получения визы?</h2>
         <p className={australia ? uk.introEmphasis : uk.documentsLead}>
           {australia
-            ? "Для австралийской визы важно собрать максимум информации о себе. Чем подробнее мы сможем рассказать о вашей ситуации и планах на поездку, тем более полноценным будет заявление."
+            ? "Для австралийской визы важно собрать максимум информации о себе. Чем подробнее мы сможем рассказать о вашей жизни и планах на поездку, тем более полноценным будет заявление."
             : "Собираем как можно больше информации о себе."}
         </p>
         <div className={uk.documentsContent}>
@@ -57,7 +57,9 @@ function OceaniaDocuments({ country }: { country: "australia" | "new-zealand" })
             {documentItems.slice(0, 5).map(([title, description]) => (
               <div className={s.documentEntry} key={title}>
                 <strong>{title}</strong>
-                <p>{description}</p>
+                <p>{australia && title === "Планы на поездку."
+                  ? "Приглашения от родственников, друзей или компаний, документы о мероприятиях и другие подтверждения — в зависимости от цели поездки."
+                  : description}</p>
               </div>
             ))}
             <div className={s.documentEntry}>
