@@ -86,7 +86,7 @@ export default function Header() {
           {validReviewsUrl ? <a className={styles.navLink} href={validReviewsUrl} target="_blank" rel="noopener noreferrer">Отзывы ↗</a> : <span className={`${styles.navLink} ${styles.pendingLink}`} title="Ссылка на Telegram-канал отзывов ещё не добавлена">Отзывы</span>}
           <Link className={styles.navLink} href="/about">О нас</Link>
         </nav>
-        <Link className={styles.brand} href="/" aria-label="VIZERA — на главную" title="На главную" onClick={closeAll}><img className={styles.brandWordmark} src={`${assetBasePath}/images/vizera-header-wordmark.png`} width={146} height={42} alt="" /></Link>
+        <Link className={styles.brand} href="/" aria-label="VIZERA — на главную" title="На главную" onClick={closeAll}><img className={styles.brandWordmark} src={`${assetBasePath}/images/vizera-header-wordmark.svg`} width={146} height={42} alt="" /></Link>
         <div className={styles.actions}>
           <div className={styles.searchAnchor} ref={searchRef}>
             <button type="button" className={styles.searchButton} aria-label="Поиск направлений" aria-expanded={searchOpen} aria-controls="site-search" onClick={() => { setSearchOpen(!searchOpen); setVisasOpen(false); }}><IconSearch /></button>
