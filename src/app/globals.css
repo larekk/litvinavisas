@@ -922,3 +922,96 @@ a.europe-questionnaire-link:hover { border-color:var(--orange); background:var(-
   font-size: 15px;
   color: var(--muted);
 }
+
+/* Main screen reproduced from the supplied VIZERA coastline reference.
+   No backgrounds, blur, color overlays or theme-specific photo changes. */
+html { scroll-padding-top:76px; }
+.home-hero {
+  height:calc(100svh - 76px);
+  min-height:610px;
+  max-height:none;
+  background:#163240;
+  position:relative;
+  overflow:hidden;
+}
+.home-hero__photo {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:var(--hero-image);
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  filter:none;
+  transform:none;
+}
+.home-hero__content {
+  /* The desktop screenshot already includes its large sea-side wordmark.
+     Retain a semantic page heading without duplicating visible lettering. */
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  white-space:nowrap;
+  clip-path:inset(50%);
+  overflow:hidden;
+  transform:none;
+}
+.home-hero__down {
+  bottom:46px;
+  width:70px;
+  height:56px;
+  cursor:pointer;
+}
+.home-hero__down svg { opacity:0; }
+.home-hero__down:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@media (max-width:900px) {
+  .home-hero { height:calc(100svh - 76px); min-height:540px; max-height:none; }
+  .home-hero__photo {
+    background-image:var(--hero-mobile-image);
+    background-position:center center;
+    background-size:cover;
+  }
+  .home-hero__content {
+    width:min(640px, calc(100% - 42px));
+    height:auto;
+    left:22px;
+    top:48%;
+    margin:0;
+    padding:0;
+    white-space:normal;
+    clip-path:none;
+    overflow:visible;
+    text-align:left;
+    transform:translateY(-50%);
+  }
+  .home-hero h1 {
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(74px,13vw,132px);
+    line-height:1;
+    letter-spacing:-.075em;
+    font-weight:400;
+    text-transform:lowercase;
+    color:#fff;
+    text-shadow:0 2px 8px rgba(0,0,0,.4);
+  }
+  .home-hero p {
+    display:block;
+    font-size:clamp(12px,2.4vw,18px);
+    font-weight:550;
+    letter-spacing:.015em;
+    margin:15px 0 0;
+    color:#fff;
+    text-shadow:0 1px 5px rgba(0,0,0,.55);
+  }
+  html[data-theme="dark"] .home-hero h1,
+  html[data-theme="dark"] .home-hero p { color:#fff; }
+  .home-hero__down { bottom:20px; }
+  .home-hero__down svg { opacity:1; }
+}
+@media (max-width:520px) {
+  .home-hero__content { left:18px; width:calc(100% - 36px); }
+  .home-hero h1 { font-size:clamp(60px,16vw,86px); }
+  .home-hero p { font-size:clamp(12px,3vw,15px); }
+}

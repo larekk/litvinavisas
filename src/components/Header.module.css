@@ -127,3 +127,56 @@ a.socialIcon:hover { background:#997d23; }
 @media(max-width:920px) { .mobileNav>span.pendingLink { display:block; padding:14px 0; border-bottom:1px solid #eee8dd; font-size:15px; } }
 :global(html[data-theme="dark"]) .mobileNav>span.pendingLink { border-color:#3f4959; }
 @media(min-width:921px) and (max-width:1190px) { .desktopNav { gap:11px; } .actions { gap:7px; } .desktopCta { padding:0 14px; margin-left:4px; } }
+
+/* Screenshot-faithful top bar: compact navigation, centered true VIZERA wordmark. */
+.header { height: 76px; }
+.inner { height: 75px; width: calc(100% - 48px); max-width: none; }
+.brand { width: 166px; height: 61px; }
+.brandWordmark { display:block; width: 146px; height:42px; object-fit:contain; }
+.navLink { font-size: clamp(12px, .92vw, 14px); }
+.desktopNav { gap: clamp(16px, 1.65vw, 29px); }
+.desktopCta { min-height: 43px; padding: 0 29px; font-size: 13px; }
+.searchButton { width: 38px; height: 38px; }
+.searchAnchor { margin-left: 7px; }
+:global(html[data-theme="dark"]) .brandWordmark { filter: brightness(0) invert(1); }
+/* The homepage header follows the white reference in either theme. Other pages
+   continue to use their normal light/dark navigation color schemes. */
+.referenceHomeHeader { background:#fff; border-color:#ededed; }
+:global(html[data-theme="dark"]) .referenceHomeHeader { background:#fff; border-color:#ededed; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .brandWordmark { filter:none; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .navLink { color:#172234; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .navLink:hover,
+:global(html[data-theme="dark"]) .referenceHomeHeader .active { color:#b79b34; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .searchButton { color:#b89a2d; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .searchButton:hover { color:#7f641a; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .themeToggle { border-color:#d9c99f; color:#9c7b24; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .themeToggle:hover { background:#f7edda; color:#6d5010; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .desktopCta { color:#292c30; background:#f3e1ce; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .desktopCta:hover { background:#edd4b9; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .chevron { color:#b89d31; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .pendingLink { color:#7f838b; }
+:global(html[data-theme="dark"]) .referenceHomeHeader .mobileToggle span { background:#172234; }
+@media (max-width:920px) {
+  .inner { height:75px; }
+  .brand { left:50%; transform:translate(-50%,-50%); }
+  .mobileNav { top:76px; height:calc(100dvh - 76px); }
+  :global(html[data-theme="dark"]) .referenceHomeHeader .mobileNav { background:#fff; border-color:#eee8dd; }
+  :global(html[data-theme="dark"]) .referenceHomeHeader .mobileNav>a,
+  :global(html[data-theme="dark"]) .referenceHomeHeader .mobileSubToggle { color:#172234; border-color:#eee8dd; }
+  :global(html[data-theme="dark"]) .referenceHomeHeader .mobileSub { background:#faf8f4; }
+  :global(html[data-theme="dark"]) .referenceHomeHeader .mobileNav .mobileContact { color:#9c7d25; }
+}
+@media (max-width:620px) {
+  .inner { width:calc(100% - 30px); }
+  .brand { width:120px; }
+  .brandWordmark { width:116px; height:auto; }
+  .actions { gap:3px; }
+  .searchAnchor { margin-left:0; }
+  .searchButton { width:31px; }
+  .mobileToggle { width:31px; }
+}
+@media (max-width:400px) {
+  .brand { width:102px; }
+  .brandWordmark { width:100px; }
+  .themeToggle { width:30px; height:30px; }
+}

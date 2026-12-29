@@ -17,9 +17,9 @@ const featured = [
 export default function HomePage() {
   return <>
     <section className="home-hero" aria-labelledby="home-title">
-      <div className="home-hero__photo" aria-hidden="true" style={{ "--hero-image": `url("${assetBasePath}/images/hero-etretat-muted.jpg")` } as React.CSSProperties} />
+      <div className="home-hero__photo" aria-hidden="true" style={{ "--hero-image": `url("${assetBasePath}/images/hero-coast-reference.webp")`, "--hero-mobile-image": `url("${assetBasePath}/images/hero-coast-mobile.webp")` } as React.CSSProperties} />
       <div className="home-hero__content">
-        <h1 id="home-title">VIZERA</h1>
+        <h1 id="home-title">vizera</h1>
         <p>✦ VISA CONSULTING ✦</p>
       </div>
       <a className="home-hero__down" href="#services" aria-label="Прокрутить к услугам">

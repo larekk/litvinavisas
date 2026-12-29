@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { countries, regions } from "@/lib/data";
-import BrandMark from "./BrandMark";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
 
+const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const reviewsUrl = process.env.NEXT_PUBLIC_REVIEWS_TG_URL?.trim() || "";
 const validReviewsUrl = /^https:\/\/t\.me\/[a-zA-Z0-9_+/-]+$/.test(reviewsUrl) ? reviewsUrl : "";
 const popularCountries = [
@@ -67,7 +67,7 @@ export default function Header() {
   ].filter((item) => item.name.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${pathname === "/" ? styles.referenceHomeHeader : ""}`}>
       <div className={`container ${styles.inner}`}>
         <nav className={styles.desktopNav} aria-label="Основная навигация">
           <div className={styles.dropdownAnchor} ref={menuRef}>
@@ -86,7 +86,7 @@ export default function Header() {
           {validReviewsUrl ? <a className={styles.navLink} href={validReviewsUrl} target="_blank" rel="noopener noreferrer">Отзывы ↗</a> : <span className={`${styles.navLink} ${styles.pendingLink}`} title="Ссылка на Telegram-канал отзывов ещё не добавлена">Отзывы</span>}
           <Link className={styles.navLink} href="/about">О нас</Link>
         </nav>
-        <Link className={styles.brand} href="/" aria-label="VIZERA — на главную" onClick={closeAll}><BrandMark className={styles.brandIcon} /></Link>
+        <Link className={styles.brand} href="/" aria-label="VIZERA — на главную" title="На главную" onClick={closeAll}><img className={styles.brandWordmark} src={`${assetBasePath}/images/vizera-header-wordmark.png`} width={146} height={42} alt="" /></Link>
         <div className={styles.actions}>
           <div className={styles.searchAnchor} ref={searchRef}>
             <button type="button" className={styles.searchButton} aria-label="Поиск направлений" aria-expanded={searchOpen} aria-controls="site-search" onClick={() => { setSearchOpen(!searchOpen); setVisasOpen(false); }}><IconSearch /></button>
