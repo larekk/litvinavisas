@@ -984,7 +984,7 @@ html { scroll-padding-top:76px; }
     clip-path:none;
     overflow:visible;
     text-align:left;
-    transform:translateY(-50%);
+    transform:translateY(-50%)!important;
   }
   .home-hero h1 {
     font-family:Georgia,"Times New Roman",serif;
